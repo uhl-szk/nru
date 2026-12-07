@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - 自己紹介</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hero-bg: #171e8c;
+    --hero-text: #ffffff;
+    --bg-base: #ffffff;
+    --surface-bg: #f8f9fc;
+    --border-color: #e2e6f0;
+    --text-main: #1a1d24;
+    --text-sub: #5a6275;
+    --accent-blue: #171e8c;
+    --accent-light: #eef1fb;
+    --danger-red: #c93b3b;
+  }
+
+  body.dark-mode {
+    --hero-bg: #0f145c;
+    --hero-text: #ffffff;
+    --bg-base: #12141a;
+    --surface-bg: #1b1f29;
+    --border-color: #2b3140;
+    --text-main: #f0f2f8;
+    --text-sub: #9ea6b8;
+    --accent-blue: #6d7cff;
+    --accent-light: #232942;
+    --danger-red: #eb6767;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    line-height: 1.7;
+    transition: background-color 0.25s, color 0.25s;
+    padding-bottom: 120px;
+  }
+
+  body.is-editing [data-editable] {
+    outline: 2px dashed #f39c12;
+    outline-offset: 3px;
+    border-radius: 4px;
+    cursor: text;
+    background-color: rgba(243, 156, 18, 0.12);
+  }
+
+  .edit-only {
+    display: none;
+  }
+
+  body.is-editing .edit-only {
+    display: inline-flex;
+  }
+
+  body.is-editing .edit-only-block {
+    display: block;
+  }
+
+  .edit-only-block {
+    display: none;
+  }
+
+  .hero-banner {
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    padding: 56px 20px 64px;
+    text-align: center;
+  }
+
+  .profile-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 900;
+  }
+
+  .site-main-title {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .site-sub-title {
+    font-size: 0.95rem;
+    opacity: 0.88;
+    margin-bottom: 20px;
+  }
+
+  .top-clock-bar {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 28px;
+  }
+
+  .top-clock-bar span {
+    background: rgba(255, 255, 255, 0.14);
+    padding: 5px 16px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .header-nav-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .header-nav {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 5px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .header-nav a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .header-nav a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .header-nav a.active {
+    background: #ffffff;
+    color: #171e8c;
+  }
+
+  .theme-toggle-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 56px auto 0;
+    padding: 0 20px;
+  }
+
+  section {
+    margin-bottom: 76px;
+    scroll-margin-top: 32px;
+  }
+
+  .sec-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .sec-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .sec-label {
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .sec-title {
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .card {
+    background: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+
+  .about-text {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    white-space: pre-wrap;
+  }
+
+  .profile-table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .profile-item {
+    position: relative;
+    background: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .profile-item-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 4px;
+  }
+
+  .profile-item-val {
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .timeline-list {
+    position: relative;
+    padding-left: 24px;
+    border-left: 2px solid var(--accent-blue);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-left: 8px;
+  }
+
+  .timeline-item {
+    position: relative;
+    background: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    border: 2px solid var(--bg-base);
+  }
+
+  .timeline-date {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--accent-blue);
+    margin-bottom: 4px;
+  }
+
+  .timeline-title {
+    font-size: 0.98rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc {
+    font-size: 0.86rem;
+    color: var(--text-sub);
+    white-space: pre-wrap;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .item-card {
+    position: relative;
+    background: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+
+  .item-card-title {
+    font-size: 0.96rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+    color: var(--text-main);
+  }
+
+  .item-card-desc {
+    font-size: 0.84rem;
+    color: var(--text-sub);
+    white-space: pre-wrap;
+  }
+
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ext-link-btn {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-bg);
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .ext-link-btn:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+
+  .small-action-btn {
+    background: var(--accent-light);
+    color: var(--accent-blue);
+    border: 1px solid var(--accent-blue);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .small-del-sec-btn {
+    background: transparent;
+    color: var(--danger-red);
+    border: 1px solid var(--danger-red);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    align-items: center;
+  }
+
+  .del-item-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--danger-red);
+    color: #fff;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .link-del-btn {
+    background: var(--danger-red);
+    color: #fff;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .link-url-btn {
+    background: var(--accent-blue);
+    color: #fff;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .add-section-box {
+    border: 2px dashed var(--accent-blue);
+    background: var(--accent-light);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .add-section-box p {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    margin-bottom: 12px;
+  }
+
+  .add-section-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .admin-fab-wrap {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .admin-panel {
+    display: none;
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  body.is-editing .admin-panel {
+    display: flex;
+  }
+
+  .admin-btn {
+    background: #171e8c;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .admin-btn.secondary {
+    background: #227a4b;
+  }
+
+  .admin-btn.danger {
+    background: #c93b3b;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-box h3 {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+  }
+
+  .modal-box input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-bg);
+    color: var(--text-main);
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  @media (max-width: 600px) {
+    .hero-banner {
+      padding: 40px 16px 48px;
+    }
+    .container {
+      margin-top: 40px;
+      padding: 0 16px;
+    }
+    section {
+      margin-bottom: 56px;
+    }
+    .card {
+      padding: 18px;
+    }
+  }
+</style>
+</head>
+<body class="">
+
+  <header class="hero-banner" id="top">
+    <div class="profile-avatar" data-editable="" contenteditable="false">のる</div>
+    <h1 class="site-main-title" data-editable="" contenteditable="false">多分誰にも必要ないサイト</h1>
+    <p class="site-sub-title" data-editable="" contenteditable="false">のるの自己紹介・人生の歩みを載せたサイト</p>
+    <div class="top-clock-bar">
+      <span id="realtimeClock">2026年12月07日(月) 10:34:11</span>
+    </div>
+    <div class="header-nav-wrap">
+      <nav class="header-nav" id="mainNav"><a href="#top" class="active">トップ</a><a href="#about">自己紹介</a><a href="#profile">基本情報</a><a href="#history">人生の歩み</a><a href="#likes">好きなこと等</a><button class="theme-toggle-btn" id="themeToggle" title="テーマ切替">◐</button></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="sectionsContainer">
+
+      <section id="about" data-sec-name="自己紹介">
+        <div class="sec-header-row">
+          <div>
+            <div class="sec-label" data-editable="" contenteditable="false"><br></div>
+            <h2 class="sec-title" data-editable="" contenteditable="false">自己紹介</h2>
+          </div>
+          <div class="sec-actions">
+            <button class="small-del-sec-btn edit-only" type="button" onclick="removeSection(this)">× セクション削除</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="about-text" data-editable="" contenteditable="false">はじめまして！のるです。
+Discordサーバーの運営などをしております。
+気軽に絡んでくれると嬉しいです！よろしくお願いします。</p>
+        </div>
+      </section>
+
+      <section id="profile" data-sec-name="基本情報">
+        <div class="sec-header-row">
+          <div>
+            <div class="sec-label" data-editable="" contenteditable="false"><br></div>
+            <h2 class="sec-title" data-editable="" contenteditable="false">基本情報</h2>
+          </div>
+          <div class="sec-actions">
+            <button class="small-action-btn edit-only" type="button" onclick="addProfileItem(this)">＋ 項目を追加</button>
+            <button class="small-del-sec-btn edit-only" type="button" onclick="removeSection(this)">× セクション削除</button>
+          </div>
+        </div>
+        <div class="profile-table">
+          <div class="profile-item">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="profile-item-label" data-editable="" contenteditable="false">名前</div>
+            <div class="profile-item-val" data-editable="" contenteditable="false">のる</div>
+          </div>
+          <div class="profile-item">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="profile-item-label" data-editable="" contenteditable="false">誕生日</div>
+            <div class="profile-item-val" data-editable="" contenteditable="false">10月17日</div>
+          </div>
+          <div class="profile-item">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="profile-item-label" data-editable="" contenteditable="false">活動内容</div>
+            <div class="profile-item-val" data-editable="" contenteditable="false">Discord運営</div>
+          </div>
+          <div class="profile-item">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="profile-item-label" data-editable="" contenteditable="false">好きなもの</div>
+            <div class="profile-item-val" data-editable="" contenteditable="false">散歩</div>
+          </div>
+        <div class="profile-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="profile-item-label" data-editable="" contenteditable="false">嫌いなもの</div>
+      <div class="profile-item-val" data-editable="" contenteditable="false">タコさん🐙</div>
+    </div><div class="profile-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="profile-item-label" data-editable="" contenteditable="false">項目名</div>
+      <div class="profile-item-val" data-editable="" contenteditable="false">内容を入力</div>
+    </div></div>
+      </section>
+
+      <section id="history" data-sec-name="人生の歩み">
+        <div class="sec-header-row">
+          <div>
+            <div class="sec-label" data-editable="" contenteditable="false"><br></div>
+            <h2 class="sec-title" data-editable="" contenteditable="false">人生の歩み</h2>
+          </div>
+          <div class="sec-actions">
+            <button class="small-action-btn edit-only" type="button" onclick="addTimelineItem(this)">＋ 出来事を追加</button>
+            <button class="small-del-sec-btn edit-only" type="button" onclick="removeSection(this)">× セクション削除</button>
+          </div>
+        </div>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="timeline-date" data-editable="" contenteditable="false">2012年10月17日 10時16分58秒</div>
+            <div class="timeline-title" data-editable="" contenteditable="false">誕生</div>
+            <div class="timeline-desc" data-editable="" contenteditable="false"><br></div>
+          </div>
+          <div class="timeline-item">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="timeline-date" data-editable="" contenteditable="false">2013年10月17日</div>
+            <div class="timeline-title" data-editable="" contenteditable="false">初めての誕生日、１歳</div>
+            <div class="timeline-desc" data-editable="" contenteditable="false"><br></div>
+          </div>
+        <div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2014年10月17日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">2歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">おばあちゃん家で祝われました。今でも思い出!!</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2015年10月17日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">3歳の誕生日！</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false"><br></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2016年10月17日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">4歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false"><br></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2017年10月17日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">5歳の誕生日!</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">小学校まであとちょっとだ</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2018年10月17日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">6歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">もう6歳!?って思いました</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2019年3月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">保育園卒園。</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">早かったです</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2019年4月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">小学校入学！</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">楽しかった</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2019年5月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">初めて地理に触れる</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">意外に難しかった</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2019年5月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">初めて「のる」という名前が付く</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">ちなみに名前の由来は、ノルウェーが大好きだからです(今でも大好き)</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2019年10月17日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">7歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false"><br></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false"><span style="font-size: 12.8px;">2020年10月17日</span></div>
+      <div class="timeline-title" data-editable="" contenteditable="false">コロナ禍の誕生日、8歳</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false"><br></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false"><span style="font-size: 12.8px;">2021年10月17日</span></div>
+      <div class="timeline-title" data-editable="" contenteditable="false">9歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">10代ってどんな感じだろうなって思ってました</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2021年11月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">ディスコを始める</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">年齢詐称で13~15歳としてやっていました<br></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false"><span style="font-size: 12.8px;">2021年11月</span></div>
+      <div class="timeline-title" data-editable="" contenteditable="false"><span style="font-size: 15.68px;">いじめ発生。</span></div>
+      <div class="timeline-desc" data-editable="" contenteditable="false"><span style="font-size: 13.76px;">ここから不登校です</span></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false"><span style="font-size: 12.8px;">2022年2月</span></div>
+      <div class="timeline-title" data-editable="" contenteditable="false"><span style="font-size: 15.68px;">自転車を壊される</span></div>
+      <div class="timeline-desc" data-editable="" contenteditable="false"><span style="font-size: 13.76px;">高かったやつなのに.......</span></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false"><span style="font-size: 12.8px;">2022年10月17日</span></div>
+      <div class="timeline-title" data-editable="" contenteditable="false"><span style="font-size: 15.68px;">10歳の誕生日</span></div>
+      <div class="timeline-desc" data-editable="" contenteditable="false"><span style="font-size: 13.76px;">いじめとかであまり嬉しくなかった</span></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false"><span style="font-size: 12.8px;">2023年10月17日</span></div>
+      <div class="timeline-title" data-editable="" contenteditable="false">11歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false"><br></div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false"><span style="font-size: 12.8px;">2024年10月17日</span></div>
+      <div class="timeline-title" data-editable="" contenteditable="false">12歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">ディスコ活動休止</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2025年3月18日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">小学校卒業。</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">長かったです</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2025年4月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">中学校入学</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">楽しくできると思っていた</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2025年4月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">中学校でもいじめ発生。</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">だる</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2025年9月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">遠いとこに引っ越し、転校</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">ようやく収まったと思いましたが</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2025年10月</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">またいじめ発生。</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">お金が消えてくだけだから不登校のまま、引っ越しもしてない状態です</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2025年10月17日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">13歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">うーん......</div>
+    </div><div class="timeline-item">
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable="" contenteditable="false">2026年10月17日</div>
+      <div class="timeline-title" data-editable="" contenteditable="false">14歳の誕生日</div>
+      <div class="timeline-desc" data-editable="" contenteditable="false">もう14ですか</div>
+    </div></div>
+      </section>
+
+      <section id="likes" data-sec-name="好きなこと">
+        <div class="sec-header-row">
+          <div>
+            <div class="sec-label" data-editable="" contenteditable="false"><br></div>
+            <h2 class="sec-title" data-editable="" contenteditable="false">好きなこと等</h2>
+          </div>
+          <div class="sec-actions">
+            <button class="small-action-btn edit-only" type="button" onclick="addCardItem(this)">＋ カードを追加</button>
+            <button class="small-del-sec-btn edit-only" type="button" onclick="removeSection(this)">× セクション削除</button>
+          </div>
+        </div>
+        <div class="cards-grid">
+          <div class="item-card">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="item-card-title" data-editable="" contenteditable="false">Discordサーバー運営</div>
+            <div class="item-card-desc" data-editable="" contenteditable="false">maison de vacancierという大型サーバーで
+常任理事をしております</div>
+          </div>
+          
+          <div class="item-card">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="item-card-title" data-editable="" contenteditable="false">ゲーム／雑談</div>
+            <div class="item-card-desc" data-editable="" contenteditable="false">マイクラやVCでの雑談が好きです</div>
+          </div>
+        </div>
+      </section>
+
+      
+
+    </div>
+
+    <div class="add-section-box edit-only-block">
+      <p>好きな形式を選んで新しい項目（セクション）を追加できるよ</p>
+      <div class="add-section-btns">
+        <button class="admin-btn" type="button" onclick="createNewSection('text')">＋ 文章セクション追加</button>
+        <button class="admin-btn" type="button" onclick="createNewSection('profile')">＋ リスト項目セクション追加</button>
+        <button class="admin-btn" type="button" onclick="createNewSection('cards')">＋ カード一覧セクション追加</button>
+        <button class="admin-btn" type="button" onclick="createNewSection('timeline')">＋ 年表セクション追加</button>
+        <button class="admin-btn" type="button" onclick="createNewSection('links')">＋ リンク集セクション追加</button>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="admin-fab-wrap">
+    <div class="admin-panel" id="adminPanel">
+      <button class="admin-btn secondary" id="saveLocalBtn" type="button">💾 このブラウザに保存</button>
+      <button class="admin-btn" id="exportHtmlBtn" type="button">📥 編集済みHTMLを書き出し</button>
+      <button class="admin-btn danger" id="resetDataBtn" type="button">↺ 初期状態に戻す</button>
+    </div>
+    <button class="admin-btn" id="toggleEditModeBtn" type="button">🔒 編集モード</button>
+  </div>
+
+  <div class="modal-overlay" id="pwModal">
+    <div class="modal-box">
+      <h3>編集用パスワードを入力</h3>
+      <input type="password" id="pwInput" placeholder="パスワードを入力...">
+      <div class="modal-actions">
+        <button class="admin-btn" id="pwSubmitBtn" type="button">解除する</button>
+        <button class="admin-btn danger" id="pwCancelBtn" type="button">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const days = ['日', '月', '火', '水', '木', '金', '土'];
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const w = days[now.getDay()];
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    const clockEl = document.getElementById('realtimeClock');
+    if (clockEl) {
+      clockEl.textContent = `${y}年${m}月${d}日(${w}) ${hh}:${mm}:${ss}`;
+    }
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  function rebuildNav() {
+    const nav = document.getElementById('mainNav');
+    if (!nav) return;
+    const sections = document.querySelectorAll('#sectionsContainer > section');
+    let html = '<a href="#top" class="active">トップ</a>';
+    sections.forEach((sec, idx) => {
+      if (!sec.id) sec.id = 'sec_' + Date.now() + '_' + idx;
+      const titleEl = sec.querySelector('.sec-title');
+      const label = titleEl ? titleEl.textContent.trim().slice(0, 10) : (sec.getAttribute('data-sec-name') || '項目');
+      html += `<a href="#${sec.id}">${label}</a>`;
+    });
+    html += '<button class="theme-toggle-btn" id="themeToggle" title="テーマ切替">◐</button>';
+    nav.innerHTML = html;
+
+    const tBtn = document.getElementById('themeToggle');
+    if (tBtn) {
+      tBtn.onclick = () => document.body.classList.toggle('dark-mode');
+    }
+    const nLinks = nav.querySelectorAll('a');
+    nLinks.forEach(link => {
+      link.onclick = () => {
+        nLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      };
+    });
+  }
+
+  const ENCRYPTED_PASSWORD_HASH = "e793622bd8df90bf0d22d557e508b36d25a2f32f28e79a26b6e4e73a13b9731b";
+  const ENCRYPTED_XOR_BYTES = [61, 60, 33, 38, 98, 99, 98, 100, 62, 39, 53];
+
+  function verifyFallback(str) {
+    if (str.length !== ENCRYPTED_XOR_BYTES.length) return false;
+    for (let i = 0; i < str.length; i++) {
+      if ((str.charCodeAt(i) ^ 83) !== ENCRYPTED_XOR_BYTES[i]) return false;
+    }
+    return true;
+  }
+
+  async function sha256(text) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(text);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  const STORAGE_KEY = 'noru_self_intro_v2';
+
+  function loadSavedContent() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.hero) document.getElementById('top').innerHTML = parsed.hero;
+        if (parsed.sections) document.getElementById('sectionsContainer').innerHTML = parsed.sections;
+      } catch (e) {}
+    }
+    rebuildNav();
+  }
+
+  let isEditing = false;
+  const toggleEditModeBtn = document.getElementById('toggleEditModeBtn');
+  const pwModal = document.getElementById('pwModal');
+  const pwInput = document.getElementById('pwInput');
+  const pwSubmitBtn = document.getElementById('pwSubmitBtn');
+  const pwCancelBtn = document.getElementById('pwCancelBtn');
+
+  function setEditingState(state) {
+    isEditing = state;
+    document.body.classList.toggle('is-editing', isEditing);
+    const editables = document.querySelectorAll('[data-editable]');
+    editables.forEach(el => {
+      el.contentEditable = isEditing ? 'true' : 'false';
+    });
+    toggleEditModeBtn.textContent = isEditing ? '🔓 編集終了' : '🔒 編集モード';
+    if (!isEditing) rebuildNav();
+  }
+
+  window.addProfileItem = function(btn) {
+    const list = btn.closest('section').querySelector('.profile-table');
+    const div = document.createElement('div');
+    div.className = 'profile-item';
+    div.innerHTML = `
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="profile-item-label" data-editable contenteditable="true">項目名</div>
+      <div class="profile-item-val" data-editable contenteditable="true">内容を入力</div>
+    `;
+    list.appendChild(div);
+  };
+
+  window.addTimelineItem = function(btn) {
+    const list = btn.closest('section').querySelector('.timeline-list');
+    const div = document.createElement('div');
+    div.className = 'timeline-item';
+    div.innerHTML = `
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="timeline-date" data-editable contenteditable="true">2026年12月</div>
+      <div class="timeline-title" data-editable contenteditable="true">出来事のタイトル</div>
+      <div class="timeline-desc" data-editable contenteditable="true">ここに詳細を入力してください。</div>
+    `;
+    list.appendChild(div);
+  };
+
+  window.addCardItem = function(btn) {
+    const list = btn.closest('section').querySelector('.cards-grid');
+    const div = document.createElement('div');
+    div.className = 'item-card';
+    div.innerHTML = `
+      <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+      <div class="item-card-title" data-editable contenteditable="true">タイトル</div>
+      <div class="item-card-desc" data-editable contenteditable="true">説明文を入力してください。</div>
+    `;
+    list.appendChild(div);
+  };
+
+  window.addLinkItem = function(btn) {
+    const list = btn.closest('section').querySelector('.link-list');
+    const url = prompt('リンク先のURLを入力してね:', 'https://') || '#';
+    const div = document.createElement('div');
+    div.className = 'link-row';
+    div.innerHTML = `
+      <a href="${url}" class="ext-link-btn" target="_blank" rel="noopener">
+        <span data-editable contenteditable="true">新しいリンク</span>
+        <span>↗</span>
+      </a>
+      <button class="link-url-btn edit-only" type="button" onclick="editRowUrl(this)">URL</button>
+      <button class="link-del-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+    `;
+    list.appendChild(div);
+  };
+
+  window.editRowUrl = function(btn) {
+    const linkEl = btn.parentElement.querySelector('a');
+    const current = linkEl.getAttribute('href');
+    const next = prompt('リンク先のURLを入力してね:', current);
+    if (next !== null) linkEl.setAttribute('href', next);
+  };
+
+  window.removeSection = function(btn) {
+    if (confirm('このセクションを丸ごと削除する？')) {
+      btn.closest('section').remove();
+      rebuildNav();
+    }
+  };
+
+  window.createNewSection = function(type) {
+    const title = prompt('新しいセクションの見出しを入力してね（例：実績、目標、推しなど）:', '新しい項目');
+    if (!title) return;
+    const sec = document.createElement('section');
+    sec.id = 'sec_' + Date.now();
+    sec.setAttribute('data-sec-name', title);
+
+    let addBtnHtml = '';
+    let bodyHtml = '';
+
+    if (type === 'text') {
+      bodyHtml = `
+        <div class="card">
+          <p class="about-text" data-editable contenteditable="true">ここに文章を入力してください。</p>
+        </div>
+      `;
+    } else if (type === 'profile') {
+      addBtnHtml = `<button class="small-action-btn edit-only" type="button" onclick="addProfileItem(this)">＋ 項目を追加</button>`;
+      bodyHtml = `
+        <div class="profile-table">
+          <div class="profile-item">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="profile-item-label" data-editable contenteditable="true">項目名</div>
+            <div class="profile-item-val" data-editable contenteditable="true">内容を入力</div>
+          </div>
+        </div>
+      `;
+    } else if (type === 'cards') {
+      addBtnHtml = `<button class="small-action-btn edit-only" type="button" onclick="addCardItem(this)">＋ カードを追加</button>`;
+      bodyHtml = `
+        <div class="cards-grid">
+          <div class="item-card">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="item-card-title" data-editable contenteditable="true">タイトル</div>
+            <div class="item-card-desc" data-editable contenteditable="true">説明文を入力してください。</div>
+          </div>
+        </div>
+      `;
+    } else if (type === 'timeline') {
+      addBtnHtml = `<button class="small-action-btn edit-only" type="button" onclick="addTimelineItem(this)">＋ 出来事を追加</button>`;
+      bodyHtml = `
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <button class="del-item-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+            <div class="timeline-date" data-editable contenteditable="true">2026年12月</div>
+            <div class="timeline-title" data-editable contenteditable="true">出来事のタイトル</div>
+            <div class="timeline-desc" data-editable contenteditable="true">ここに詳細を入力してください。</div>
+          </div>
+        </div>
+      `;
+    } else if (type === 'links') {
+      addBtnHtml = `<button class="small-action-btn edit-only" type="button" onclick="addLinkItem(this)">＋ リンクを追加</button>`;
+      bodyHtml = `
+        <div class="link-list">
+          <div class="link-row">
+            <a href="#" class="ext-link-btn" target="_blank" rel="noopener">
+              <span data-editable contenteditable="true">リンク名</span>
+              <span>↗</span>
+            </a>
+            <button class="link-url-btn edit-only" type="button" onclick="editRowUrl(this)">URL</button>
+            <button class="link-del-btn edit-only" type="button" onclick="this.parentElement.remove()">×</button>
+          </div>
+        </div>
+      `;
+    }
+
+    sec.innerHTML = `
+      <div class="sec-header-row">
+        <div>
+          <div class="sec-label" data-editable contenteditable="true">SECTION</div>
+          <h2 class="sec-title" data-editable contenteditable="true">${title}</h2>
+        </div>
+        <div class="sec-actions">
+          ${addBtnHtml}
+          <button class="small-del-sec-btn edit-only" type="button" onclick="removeSection(this)">× セクション削除</button>
+        </div>
+      </div>
+      ${bodyHtml}
+    `;
+
+    document.getElementById('sectionsContainer').appendChild(sec);
+    rebuildNav();
+    sec.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  loadSavedContent();
+
+  toggleEditModeBtn.addEventListener('click', () => {
+    if (isEditing) {
+      setEditingState(false);
+    } else {
+      pwInput.value = '';
+      pwModal.classList.add('show');
+      pwInput.focus();
+    }
+  });
+
+  pwCancelBtn.addEventListener('click', () => {
+    pwModal.classList.remove('show');
+  });
+
+  async function checkPassword() {
+    const inputVal = pwInput.value;
+    let isValid = false;
+    try {
+      if (window.crypto && window.crypto.subtle) {
+        const hashed = await sha256(inputVal);
+        if (hashed === ENCRYPTED_PASSWORD_HASH) isValid = true;
+      }
+    } catch (e) {}
+    if (!isValid && verifyFallback(inputVal)) {
+      isValid = true;
+    }
+
+    if (isValid) {
+      pwModal.classList.remove('show');
+      setEditingState(true);
+      alert('編集モードを解除したよ！文字の編集や新しいセクションの追加ができるよ。');
+    } else {
+      alert('パスワードが違うよ！');
+      pwInput.value = '';
+      pwInput.focus();
+    }
+  }
+
+  pwSubmitBtn.addEventListener('click', checkPassword);
+  pwInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') checkPassword();
+  });
+
+  document.getElementById('saveLocalBtn').addEventListener('click', () => {
+    const wasEditing = isEditing;
+    if (wasEditing) setEditingState(false);
+    const payload = {
+      hero: document.getElementById('top').innerHTML,
+      sections: document.getElementById('sectionsContainer').innerHTML
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    if (wasEditing) setEditingState(true);
+    alert('このブラウザに保存したよ！');
+  });
+
+  document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+    setEditingState(false);
+    const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+    setEditingState(true);
+  });
+
+  document.getElementById('resetDataBtn').addEventListener('click', () => {
+    if (confirm('編集した内容をリセットして初期状態に戻す？')) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  });
+</script>
+
+</body></html>
